@@ -27,12 +27,14 @@ while is_running:
 
     match X:
         case 1 | 2 | 3 | 4:
-            if capacity[X] > max_capacity[X]:
-                print("Maaf, kapasitas sudah penuh.")
-            else:
-                N = int(input("Masukkan berat yang dimasukkan (gr): "))
-                print(f"Insentif yang Anda dapatkan: Rp{incentive(percentage[X - 1], N):.2f}\n")
-                capacity[X] += N
+            N = int(input("Masukkan berat yang dimasukkan (gr): "))
+
+            if capacity[X - 1] + N > max_capacity[X - 1]:
+                N = max_capacity[X - 1] - capacity[X - 1]
+                print(f"Maaf, kapasitas sudah penuh sehingga sampah yang terdepositkan adalah sebesar {N} gr.")
+
+            capacity[X - 1] += N
+            print(f"Insentif yang Anda dapatkan: Rp{incentive(percentage[X - 1], N):.2f}\n")
         case 5:
             print("Exiting program...")
             time.sleep(1)
