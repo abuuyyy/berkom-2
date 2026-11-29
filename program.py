@@ -51,7 +51,7 @@ while is_running:
         case 6:
             print("\n============ STRUK ============")
             for i, s in enumerate(struk):
-                print(f"{i + 1}. {names[s[0]]} - {s[1]} gr - Rp{s[2]}")
+                print(f"{i + 1}. {names[s[0]]} - {s[1]} gr - Rp{s[2]:.2f}")
             print(f"TOTAL INSENTIF: Rp{sum([s[2] for s in struk])}")
             print("Exiting program...")
             time.sleep(1)
