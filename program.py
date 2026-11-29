@@ -6,7 +6,7 @@ max_capacity = [300, 200, 300, 200]
 capacity = [0, 0, 0, 0]
 
 def incentive(p, gr):
-    return (1 - p) * gr * 10_000
+    return (1 - p) * gr * 10
 
 print("=====================================================")
 print("           REVERSE VENDING MACHINE '...RVM'          ")
