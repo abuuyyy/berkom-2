@@ -1,11 +1,14 @@
 import time
 is_running = True
 
+names = ["Tulang", "Protein (hewani/nabati)", "Karbohidrat (nasi, roti, dll.)", "Sayur"]
 percentage = [0.4, 0.3, 0.2, 0.1]
 max_capacity = [300, 200, 300, 200]
 capacity = [0, 0, 0, 0]
 
-def incentive(p, gr):
+struk = []
+
+def count_incentive(p, gr):
     return (1 - p) * gr * 10
 
 print("=====================================================")
@@ -35,7 +38,10 @@ while is_running:
                 print(f"Maaf, kapasitas sudah penuh sehingga sampah yang terdepositkan adalah sebesar {N} gr.")
 
             capacity[X - 1] += N
-            print(f"Insentif yang Anda dapatkan: Rp{incentive(percentage[X - 1], N):.2f}\n")
+            incentive = count_incentive(percentage[X - 1], N)
+            print(f"Insentif yang Anda dapatkan: Rp{incentive:.2f}\n")
+
+            struk.append([X - 1, N, incentive])
         case 5:
             if input("Masukkan PIN: ") == "admin1234":
                 print("PIN benar, mengosongkan kompartemen...\n")
@@ -43,6 +49,10 @@ while is_running:
             else:
                 print("Maaf, PIN salah.\n")
         case 6:
+            print("\n============ STRUK ============")
+            for i, s in enumerate(struk):
+                print(f"{i + 1}. {names[s[0]]} - {s[1]} gr - Rp{s[2]}")
+            print(f"TOTAL INSENTIF: Rp{sum([s[2] for s in struk])}")
             print("Exiting program...")
             time.sleep(1)
             is_running = False
