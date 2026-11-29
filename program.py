@@ -22,7 +22,8 @@ while is_running:
     print("2. Protein (hewani/nabati)")
     print("3. Karbohidrat (nasi, roti, dll.)")
     print("4. Sayur")
-    print("5. Exit program")
+    print("5. Mengosongkan kompartemen")
+    print("6. Exit program")
     X = int(input("Input your choice: "))
 
     match X:
@@ -36,6 +37,12 @@ while is_running:
             capacity[X - 1] += N
             print(f"Insentif yang Anda dapatkan: Rp{incentive(percentage[X - 1], N):.2f}\n")
         case 5:
+            if input("Masukkan PIN: ") == "admin1234":
+                print("PIN benar, mengosongkan kompartemen...\n")
+                capacity = [0, 0, 0, 0]
+            else:
+                print("Maaf, PIN salah.\n")
+        case 6:
             print("Exiting program...")
             time.sleep(1)
             is_running = False
