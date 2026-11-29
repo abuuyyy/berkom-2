@@ -41,7 +41,7 @@ while is_running:
             incentive = count_incentive(percentage[X - 1], N)
             print(f"Insentif yang Anda dapatkan: Rp{incentive:.2f}\n")
 
-            struk.append([X - 1, N, incentive])
+            if N > 0: struk.append([X - 1, N, incentive])
         case 5:
             if input("Masukkan PIN: ") == "admin1234":
                 print("PIN benar, mengosongkan kompartemen...\n")
