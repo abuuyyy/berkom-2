@@ -9,7 +9,7 @@ capacity = [0, 0, 0, 0]
 struk = []
 
 def count_incentive(p, gr):
-    return (1 - p) * gr * 10
+    return (p) * gr * 10
 
 print("=====================================================")
 print("           REVERSE VENDING MACHINE '...RVM'          ")
