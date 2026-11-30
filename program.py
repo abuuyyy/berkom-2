@@ -11,12 +11,18 @@ struk = []
 def count_incentive(p, gr):
     return (p) * gr * 10
 
+def progress_bar(progress, total):
+    total_bars = 40
+    percent = total_bars * (progress / float(total))
+    bar = chr(9608) * int(percent) + chr(9617) * int(total_bars - int(percent))
+    print(f"|{bar}| {percent:.2f}%")
+
 print("=====================================================")
-print("           REVERSE VENDING MACHINE '...RVM'          ")
+print("           REVERSE VENDING MACHINE 'OrganicRVM'          ")
 print("=====================================================")
-print("              Hello! Welcome to ...RVM!"              )
+print("              Hello! Welcome to OrganicRVM!"              )
 print("\nData persentase sampah: " + ", ".join([f"{p * 100}%" for p in percentage]))
-print("\nAnda akan mendapatkan insentif lebih banyak jika\nmemberikan sampah yang jarang dibuang.\n")
+print("\nAnda akan mendapatkan insentif lebih banyak jika\nmemberikan sampah yang sering dibuang.\n")
 
 while is_running:
     time.sleep(1)
@@ -25,8 +31,9 @@ while is_running:
     print("2. Protein (hewani/nabati)")
     print("3. Karbohidrat (nasi, roti, dll.)")
     print("4. Sayur")
-    print("5. Mengosongkan kompartemen")
-    print("6. Exit program")
+    print("5. Cek kapasitas kompartemen")
+    print("6. Mengosongkan kompartemen")
+    print("7. Exit program")
     X = int(input("Input your choice: "))
 
     match X:
@@ -43,12 +50,16 @@ while is_running:
 
             if N > 0: struk.append([X - 1, N, incentive])
         case 5:
+            for i in range(4):
+                print(f"Isi kompartemen {names[i]}")
+                progress_bar(capacity[i], max_capacity[i])
+        case 6:
             if input("Masukkan PIN: ") == "admin1234":
                 print("PIN benar, mengosongkan kompartemen...\n")
                 capacity = [0, 0, 0, 0]
             else:
                 print("Maaf, PIN salah.\n")
-        case 6:
+        case 7:
             print("\n============ STRUK ============")
             for i, s in enumerate(struk):
                 print(f"{i + 1}. {names[s[0]]} - {s[1]} gr - Rp{s[2]:.2f}")
