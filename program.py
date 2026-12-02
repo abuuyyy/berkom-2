@@ -13,8 +13,9 @@ def count_incentive(p, gr):
 
 def progress_bar(progress, total):
     total_bars = 40
-    percent = total_bars * (progress / float(total))
-    bar = chr(9608) * int(percent) + chr(9617) * int(total_bars - int(percent))
+    fraction = total_bars * (progress / float(total))
+    percent = 100* (progress / float(total))
+    bar = chr(9608) * int(fraction) + chr(9617) * int(total_bars - int(fraction))
     print(f"|{bar}| {percent:.2f}%")
 
 print("=====================================================")
